@@ -2,11 +2,11 @@
 
 Move through banks of scarlet cloud. Dark pockets open in the foreground, and flashes of lightning reveal the clouds behind them.
 
-**[Download Crimson Drift for macOS](https://github.com/ckorhonen/warp-crimson-drift/releases/latest/download/crimson-drift-macOS.zip)** · [15-second preview](https://github.com/ckorhonen/warp-crimson-drift/releases/latest/download/crimson-drift-1080p60.mp4) · [Disk image and checksums](https://github.com/ckorhonen/warp-crimson-drift/releases/latest)
+**[Download Crimson Drift for macOS](https://github.com/ckorhonen/warp-crimson-drift/releases/latest/download/crimson-drift-macOS.zip)** · [Watch 1.0 (MP4)](https://github.com/ckorhonen/warp-crimson-drift/releases/latest/download/crimson-drift-1080p60.mp4) · [Disk image and checksums](https://github.com/ckorhonen/warp-crimson-drift/releases/latest)
 
-The image below shows the [1.1 preview](https://github.com/ckorhonen/warp-crimson-drift/releases/tag/mac-v1.1.0-rc.3). The stable download is version 1.0.
+**[Watch 1.1 (MP4)](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.3/crimson-drift-1080p60.mp4)** · [Download the 1.1 preview](https://github.com/ckorhonen/warp-crimson-drift/releases/tag/mac-v1.1.0-rc.3) · The image below shows this version.
 
-![Crimson Drift rendered in Metal](Docs/preview.jpg)
+[![Crimson Drift rendered in Metal. Watch the 15-second preview.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.3/crimson-drift-1080p60.mp4)
 
 [Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
