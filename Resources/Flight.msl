@@ -41,11 +41,11 @@ float cr_fbm(texture2d<float> n, float2 p) {
                                 float2(-1.37f, 1.52f));
     float v = cr_noise(n, p);
     p = r * p + float2(19.7f, -11.3f);
-    v += .53f * cr_noise(n, p);
+    v += .42f * cr_noise(n, p);
     p = r * p + float2(-7.9f, 23.1f);
-    v += .27f * cr_noise(n, p);
+    v += .188f * cr_noise(n, p);
     p = r * p + float2(31.4f, 8.6f);
-    v += .12f * cr_noise(n, p);
+    v += .076f * cr_noise(n, p);
     return .5f + v;
 }
 
@@ -99,7 +99,7 @@ fragment half4 skyFragment(float4 pos [[position]],
     // The storm is a volume moving toward the camera.  A faster world clock
     // and the larger stack below make nearby knots swell and pass the lens
     // instead of reading as one red texture sliding sideways.
-    float travel = t * 1.05f;
+    float travel = t * .86f + .16f * sin(t * .79f);
 
     float3 color = float3(.008f, .00035f, .0012f);
     float transmission = 1.f;
@@ -113,10 +113,10 @@ fragment half4 skyFragment(float4 pos [[position]],
         float z = plane - travel;
         float2 origin = plane * float2(28.961f, -46.328f);
         origin -= floor(origin / 256.f) * 256.f;
-        float2 drift = float2(.18f * sin(plane * 1.71f + t * .11f),
-                              .14f * cos(plane * 1.23f - t * .09f));
-        float2 p = (view * z * (1.01f + .035f * z)
-                  + sway * (.62f + .14f * z) + drift * z) * 1.03f + origin;
+        float2 drift = float2(.118f * sin(plane * 1.71f + t * .11f),
+                              .099f * cos(plane * 1.23f - t * .09f));
+        float2 p = (view * z * (.97f + .029f * z)
+                  + sway * (.62f + .14f * z) + drift * z) * .885f + origin;
 
         float2 warp = float2(
             cr_fbm(noise, p * .43f + float2(t * .029f, -t * .020f)),
@@ -146,6 +146,9 @@ fragment half4 skyFragment(float4 pos [[position]],
         float softPocket = smoothstep(.32f, .63f, low + .20f * (mid - .5f));
         float pocket = smoothstep(.31f, .56f,
                                   .64f - macro + .24f * (.5f - low));
+        // In the foreground, a cool bank can shade several hot folds at once.
+        float veil = smoothstep(.54f, .82f, macro + .17f * (low - .5f))
+                   * (1.f - smoothstep(.5f, 3.8f, z));
         float localDensity = body * (.70f + .30f * under)
                            * (.82f + .18f * softPocket);
         float planeWeight = smoothstep(.10f, .66f, z)
@@ -157,10 +160,10 @@ fragment half4 skyFragment(float4 pos [[position]],
         // thicker gas.  The varying depth prevents a uniform flat red wash.
         float layer = saturate(z / 7.6f);
         // The edge of a nearby cloud silhouettes against the hot gas behind it.
-        float occlusion = smoothstep(.47f, .79f, low)
+        float occlusion = smoothstep(.452f, .758f, low * .8f + macro * .2f)
                         * (1.f - smoothstep(.28f, 3.30f, z));
-        alpha = mix(alpha, .70f * planeWeight, occlusion);
-        float redLight = (.18f + .82f * under) * (.65f + .35f * layer);
+        alpha = mix(alpha, .723f * planeWeight, max(occlusion, .55f * veil));
+        float redLight = (.27f + .73f * under) * (.65f + .35f * layer);
         float hiddenLight = smoothstep(.48f, .72f,
                                        mid + .28f * (low - .5f))
                           * (.35f + .65f * smoothstep(.20f, .78f, body));
@@ -211,7 +214,7 @@ fragment half4 skyFragment(float4 pos [[position]],
         cloud += float3(1.10f, .24f, .16f) * powr(saturate(internal), 2.4f)
                 * (.10f + .20f * glow);
 
-        cloud *= 1.f - .96f * occlusion;
+        cloud *= (1.f - .96f * occlusion) * (1.f - .43f * veil);
         color += transmission * cloud * alpha;
         transmission *= 1.f - alpha * (1.18f + .08f * density);
     }
@@ -228,8 +231,10 @@ fragment half4 skyFragment(float4 pos [[position]],
     // An intermittent glow passes through the distant cloud bank.
     float pulse = .5f + .5f * sin(.95f * t + .55f * sin(1.66f * t));
     float overcast = .82f + .52f * haze + .11f * sin(t * .7f + view.x * 2.5f);
-    color *= (1.00f + .42f * pulse) * overcast;
-    color *= .64f + .50f * glow;
+    // Compress the bright edges without filling in the moving shadows.
+    color *= (1.05f + .30f * pulse) * overcast;
+    color.r = .90f * (1.f - exp2(-2.27f * color.r));
+    color *= .59f + .44f * glow;
     color += float3(.055f, .0011f, .006f) * glow * exp2(-length(view)*4.6f)
            * (.52f + .48f * pulse);
     color += cr_noise(noise, pos.xy) * .004f;
