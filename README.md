@@ -1,12 +1,10 @@
 # Crimson Drift
 
-Move through banks of scarlet cloud. Dark pockets open in the foreground, and flashes of lightning reveal the clouds behind them.
+Fly through banks of scarlet vapor. Dark clouds drift into the foreground, and lightning reveals the folds of a distant storm.
 
-**[Download Crimson Drift for macOS](https://github.com/ckorhonen/warp-crimson-drift/releases/latest/download/crimson-drift-macOS.zip)** · [Watch 1.0 (MP4)](https://github.com/ckorhonen/warp-crimson-drift/releases/latest/download/crimson-drift-1080p60.mp4) · [Disk image and checksums](https://github.com/ckorhonen/warp-crimson-drift/releases/latest)
+**[Watch the 15-second preview (MP4)](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.7/crimson-drift-1080p60.mp4)** · [Download for Mac](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.7/crimson-drift-macOS.zip) · [1.1 Preview 7 and checksums](https://github.com/ckorhonen/warp-crimson-drift/releases/tag/mac-v1.1.0-rc.7)
 
-**[Watch 1.1 (MP4)](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.3/crimson-drift-1080p60.mp4)** · [Download the 1.1 preview](https://github.com/ckorhonen/warp-crimson-drift/releases/tag/mac-v1.1.0-rc.3) · The image below shows this version.
-
-[![Crimson Drift rendered in Metal. Watch the 15-second preview.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.3/crimson-drift-1080p60.mp4)
+[![Scarlet storm clouds and dark folds of vapor. Watch Crimson Drift in motion.](Docs/preview.jpg)](https://github.com/ckorhonen/warp-crimson-drift/releases/download/mac-v1.1.0-rc.7/crimson-drift-1080p60.mp4)
 
 [Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
@@ -74,24 +72,24 @@ Run `./Tools/CheckViewer.sh` on a Mac with Metal. It builds the Swift renderer, 
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/ckorhonen/warp-farpoint">
-<img src="Docs/Flights/farpoint.jpg" width="240" alt="Farpoint preview — A distant sun through blue and copper clouds">
+<img src="Docs/Flights/farpoint.jpg" width="240" alt="Farpoint preview — A distant sun beyond blue and copper clouds">
 <br><strong>Farpoint</strong></a>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/ckorhonen/warp-blueshift">
-<img src="Docs/Flights/blueshift.jpg" width="240" alt="Blueshift preview — Blue clouds curling around a white opening">
+<img src="Docs/Flights/blueshift.jpg" width="240" alt="Blueshift preview — A curling blue tunnel with a bright white opening">
 <br><strong>Blueshift</strong></a>
 </td>
 </tr>
 <tr>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/ckorhonen/warp-emberfall">
-<img src="Docs/Flights/emberfall.jpg" width="240" alt="Emberfall preview — A rolling storm of glowing fragments and hot cinders">
+<img src="Docs/Flights/emberfall.jpg" width="240" alt="Emberfall preview — Glowing fragments and cinders in a dark sky">
 <br><strong>Emberfall</strong></a>
 </td>
 <td align="center" valign="top" width="33%">
 <a href="https://github.com/ckorhonen/warp-slipstream">
-<img src="Docs/Flights/slipstream.jpg" width="240" alt="Slipstream preview — Blue shafts of light bending through a turning current">
+<img src="Docs/Flights/slipstream.jpg" width="240" alt="Slipstream preview — Stars banking through a deep blue channel of light">
 <br><strong>Slipstream</strong></a>
 </td>
 <td align="center" valign="top" width="33%">
