@@ -1,6 +1,6 @@
 # Crimson Drift
 
-Fly through a scarlet storm. Dark clouds cross the glow ahead, and distant lightning briefly illuminates the vapor from within.
+Move through banks of scarlet cloud. Dark pockets open in the foreground, and flashes of lightning reveal the clouds behind them.
 
 ![Crimson Drift rendered in Metal](Docs/preview.jpg)
 

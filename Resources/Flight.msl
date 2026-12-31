@@ -96,66 +96,92 @@ fragment half4 skyFragment(float4 pos [[position]],
     float2 view = q - eye;
     float2 sway = float2(.055f * sin(t * .041f),
                          -.038f * cos(t * .037f));
-    float travel = t * .73f;
+    // The storm is a volume moving toward the camera.  A faster world clock
+    // and the larger stack below make nearby knots swell and pass the lens
+    // instead of reading as one red texture sliding sideways.
+    float travel = t * 1.05f;
 
     float3 color = float3(.008f, .00035f, .0012f);
     float transmission = 1.f;
 
-    // Six front-to-back world planes approximate a short volume.  Multiplying
+    // Eight front-to-back world planes approximate a short volume.  Multiplying
     // the view ray by z makes a formation spread toward the edges as it gets
     // close.  Plane origins are decorrelated, and the near/far fades hide the
     // point where an old plane leaves and a new one enters the stack.
-    for (int i = 5; i >= 0; --i) {
-        float plane = floor(travel) + float(6 - i);
+    for (int i = 7; i >= 0; --i) {
+        float plane = floor(travel) + float(8 - i);
         float z = plane - travel;
         float2 origin = plane * float2(28.961f, -46.328f);
         origin -= floor(origin / 256.f) * 256.f;
-        float2 p = (view * z + sway) * 1.17f + origin;
+        float2 drift = float2(.18f * sin(plane * 1.71f + t * .11f),
+                              .14f * cos(plane * 1.23f - t * .09f));
+        float2 p = (view * z * (1.01f + .035f * z)
+                  + sway * (.62f + .14f * z) + drift * z) * 1.03f + origin;
 
         float2 warp = float2(
-            cr_fbm(noise, p * .48f + float2(t * .018f, -t * .012f)),
-            cr_fbm(noise, p * .48f + float2(-t * .011f, t * .016f)
+            cr_fbm(noise, p * .43f + float2(t * .029f, -t * .020f)),
+            cr_fbm(noise, p * .43f + float2(-t * .018f, t * .024f)
                  + float2(37.2f, -18.4f)));
+        float macro = cr_fbm(noise, p * .22f + warp * .28f
+                           + float2(t * .010f + plane * 1.7f,
+                                    -t * .007f - plane * 1.1f));
         float low = cr_fbm(noise, p * 1.14f + warp * .74f
-                         + float2(t * .014f + plane * 2.1f,
-                                  -t * .009f + plane * 1.3f));
+                         + float2(t * .027f + plane * 2.1f,
+                                  -t * .018f + plane * 1.3f));
         float mid = cr_fbm(noise, p * 2.85f - warp * .42f
-                         + float2(-t * .035f + plane * 7.3f,
-                                  t * .024f - plane * 4.6f));
-        float fine = cr_fbm(noise, p * 7.4f + warp * .28f
-                          + float2(t * .090f - plane * 13.2f,
-                                   -t * .064f + plane * 9.7f));
+                         + float2(-t * .062f + plane * 7.3f,
+                                  t * .041f - plane * 4.6f));
+        float fine = .5f + cr_noise(noise, p * 5.2f + warp * .22f
+                          + float2(t * .15f - plane * 13.2f,
+                                   -t * .105f + plane * 9.7f));
 
-        float shape = low + .25f * (mid - .5f) + .10f * (fine - .5f);
-        float body = smoothstep(.345f - .022f * (density - 1.f),
-                                .665f - .030f * (density - 1.f), shape);
+        float shape = .60f * macro + .32f * low
+                    + .06f * mid + .04f * (fine - .5f) - .02f;
+        float body = smoothstep(.405f - .025f * (density - 1.f),
+                                .695f - .032f * (density - 1.f), shape);
         float under = smoothstep(.31f, .73f,
-                                 mid + .23f * (low - .5f) + .16f * (fine - .5f));
-        float edge = smoothstep(.38f, .57f, shape)
-                   * (1.f - smoothstep(.62f, .80f, shape));
-        float softPocket = smoothstep(.28f, .60f, low + .20f * (mid - .5f));
+                                 mid + .23f * (low - .5f) + .08f * (fine - .5f));
+        float edge = smoothstep(.34f, .61f, shape)
+                   * (1.f - smoothstep(.64f, .84f, shape));
+        float softPocket = smoothstep(.32f, .63f, low + .20f * (mid - .5f));
+        float pocket = smoothstep(.31f, .56f,
+                                  .64f - macro + .24f * (.5f - low));
         float localDensity = body * (.70f + .30f * under)
                            * (.82f + .18f * softPocket);
-        float planeWeight = smoothstep(.12f, .85f, z)
-                          * (1.f - smoothstep(4.05f, 6.0f, z));
-        float alpha = clamp(localDensity * (.186f + .072f * density)
-                          * planeWeight, 0.f, .36f);
+        float planeWeight = smoothstep(.10f, .66f, z)
+                          * (1.f - smoothstep(6.15f, 8.0f, z));
+        float alpha = clamp(localDensity * (.145f + .050f * density)
+                          * planeWeight, 0.f, .30f);
 
         // Light is strongest in the thin red rims and stays warm inside the
         // thicker gas.  The varying depth prevents a uniform flat red wash.
-        float layer = saturate(z / 5.5f);
+        float layer = saturate(z / 7.6f);
         // The edge of a nearby cloud silhouettes against the hot gas behind it.
-        float occlusion = smoothstep(.44f, .81f, low) * (1.f - smoothstep(.29f, 2.65f, z));
-        alpha = mix(alpha, .81f * planeWeight, occlusion);
-        float redLight = (.25f + .75f * under) * (.74f + .26f * layer);
-        float3 cloud = float3(.026f, .00070f, .0028f)
-                     + float3(.52f, .011f, .027f) * redLight
-                     + float3(.40f, .012f, .021f) * edge * (.70f + .30f * glow);
-        float3 shadow = float3(.0022f, .00015f, .00045f)
-                      + float3(.017f, .001f, .003f) * (1.f - under)
-                      + float3(.010f, .0004f, .0018f) * fine;
-        cloud = mix(cloud, shadow, smoothstep(.53f, .86f, 1.f - under)
-                                  * (1.f - .28f * edge));
+        float occlusion = smoothstep(.47f, .79f, low)
+                        * (1.f - smoothstep(.28f, 3.30f, z));
+        alpha = mix(alpha, .70f * planeWeight, occlusion);
+        float redLight = (.18f + .82f * under) * (.65f + .35f * layer);
+        float hiddenLight = smoothstep(.48f, .72f,
+                                       mid + .28f * (low - .5f))
+                          * (.35f + .65f * smoothstep(.20f, .78f, body));
+        // A distant red volume lives on the view axis.  It is dimmed by the
+        // nearer slabs through transmission, which gives the eye a focal
+        // point and makes the cloud edges read as illuminated depth.
+        float axisGlow = exp2(-length(view) * (2.05f + .11f * z))
+                       * (.22f + .78f * layer)
+                       * (.42f + .58f * hiddenLight);
+        float3 cloud = float3(.012f, .00024f, .0011f)
+                     + float3(.60f, .0055f, .024f) * redLight
+                     + float3(.42f, .006f, .024f) * edge * (.65f + .35f * glow)
+                     + float3(.52f, .0035f, .020f) * hiddenLight
+                       * (.18f + .82f * layer);
+        cloud += float3(.18f, .0018f, .008f) * axisGlow;
+        float3 shadow = float3(.00045f, .000035f, .00018f)
+                      + float3(.008f, .00035f, .0015f) * (1.f - under)
+                      + float3(.0035f, .00016f, .00065f) * fine;
+        cloud = mix(cloud, shadow, max(pocket,
+                                      smoothstep(.58f, .88f, 1.f - under))
+                                      * (1.f - .20f * edge));
 
         // Mode 0 is the sparse baseline, mode 1 is the quiet exposure, and
         // mode 2 keeps the faster active-lightning setting from the original.
@@ -172,38 +198,39 @@ fragment half4 skyFragment(float4 pos [[position]],
                        * (0.45f + .55f * under);
         if (u.mode == 2u) {
             float phaseB = fract(t * .37f + .67f);
+            float eventB = floor(t * .37f + .67f);
             float flashB = cr_flash(phaseB) * .55f;
-            float2 anchorB = float2(-.28f + .20f * sin(event * 17.3f),
-                                    .17f * cos(event * 31.4f));
+            float2 anchorB = float2(-.28f + .20f * sin(eventB * 17.3f),
+                                    .17f * cos(eventB * 31.4f));
             internal += flashB * cr_arc(float2(boltP.y, -boltP.x) * .98f
                                       + warp * .10f, anchorB,
-                                      event * 2.71f - z, t * .83f)
+                                      eventB * 2.71f - z, t * .83f)
                       * (0.12f + .72f * body) * (.40f + .60f * under);
         }
-        cloud += float3(1.02f, .035f, .045f) * internal * (.36f + .48f * glow);
-        cloud += float3(1.36f, .50f, .34f) * powr(saturate(internal), 2.4f)
-                * (.18f + .34f * glow);
+        cloud += float3(.72f, .018f, .030f) * internal * (.28f + .42f * glow);
+        cloud += float3(1.10f, .24f, .16f) * powr(saturate(internal), 2.4f)
+                * (.10f + .20f * glow);
 
         cloud *= 1.f - .96f * occlusion;
         color += transmission * cloud * alpha;
-        transmission *= 1.f - alpha * (1.08f + .10f * density);
+        transmission *= 1.f - alpha * (1.18f + .08f * density);
     }
 
     // The unoccluded distance field remains a dim red atmospheric floor, while
     // the centered lift preserves the luminous, forward-facing storm read.
     float2 farField = view * 1.35f + float2(t * .012f, -t * .008f);
     float haze = cr_fbm(noise, farField * 2.1f + float2(11.3f, -7.4f));
-    color += transmission * float3(.115f, .0026f, .011f)
-           * (.55f + .45f * haze);
-    color += float3(.032f, .00055f, .0035f)
+    color += transmission * float3(.034f, .00055f, .004f)
+           * (.42f + .58f * haze);
+    color += float3(.013f, .00022f, .0014f)
            * exp2(-length(view) * 2.4f) * (.55f + .45f * glow);
     color *= 1.f - .16f * smoothstep(.50f, 1.12f, length(q));
     // An intermittent glow passes through the distant cloud bank.
     float pulse = .5f + .5f * sin(.95f * t + .55f * sin(1.66f * t));
     float overcast = .82f + .52f * haze + .11f * sin(t * .7f + view.x * 2.5f);
-    color *= (.95f + .67f * pulse) * overcast;
-    color *= .48f + .52f * glow;
-    color += float3(.19f, .003f, .017f) * glow * exp2(-length(view)*4.6f)
+    color *= (1.00f + .42f * pulse) * overcast;
+    color *= .64f + .50f * glow;
+    color += float3(.055f, .0011f, .006f) * glow * exp2(-length(view)*4.6f)
            * (.52f + .48f * pulse);
     color += cr_noise(noise, pos.xy) * .004f;
     return half4(half3(finishColor(max(color, float3(0.f)), u)), 1.f);
