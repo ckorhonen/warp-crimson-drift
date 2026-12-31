@@ -1,0 +1,50 @@
+# Crimson Drift
+
+Layers of scarlet vapor curl around dark pockets of space. Light from inside the clouds briefly reveals the folds of a distant storm.
+
+![Crimson Drift rendered in Metal](Docs/preview.jpg)
+
+## Mac screen saver
+
+Run `./build.sh` on a Mac with the Xcode command line tools. Open **Output/Crimson Drift.saver** to install for your account, then select **Crimson Drift** in Screen Saver settings. The universal binary requires a Metal-capable Mac running macOS 13 or later. Local builds use an ad hoc signature.
+
+Run the offscreen preview, resize, pause and resume tests with the following command.
+
+```sh
+./build/HostCheck "$PWD/Output/Crimson Drift.saver"
+```
+
+## Apple TV
+
+Open **CrimsonDrift.xcodeproj** and select **CrimsonDrift** on a tvOS 17 or later simulator. The app runs in the foreground. Press Select to open the controls, Up and Down to move, Left and Right to adjust, Back to dismiss, and Play/Pause to hold the current frame. The sleep timer releases the system idle lock. The app remembers your last look on this device.
+
+| Control | Choices |
+| --- | --- |
+| Flight preset | Veil, Hush, Thunder, Afterglow, Winter |
+| Lightning | Natural, Still, Storm |
+| Color | Garnet, Nebula, Aurora, Solar, Frost |
+| Speed | 0.25× to 2× |
+| Cloud cover | 35–160% |
+| Radiance | 40–160% |
+| Brightness | 35–100% |
+| Sleep timer | Off, 15, 30, 60 or 90 minutes |
+
+![Apple TV simulator controls](Docs/controls.jpg)
+
+Use Product → Test on the TV scheme to exercise the remote controls, timer and settings restoration.
+
+## Mac viewer
+
+Move the pointer to show controls. Space pauses playback, H hides the controls and Shift-Command-E saves a still. Try the **Lightning** picker to switch the simulation between Natural, Still and Storm.
+
+The **CrimsonDriftMac** scheme builds the separate sandboxed viewer on macOS 14 or later. Both app targets share `codes.v1be.crimsondrift` for universal purchase. The screen saver has its own identifier and principal class. Supply your team in Xcode for distribution builds. Run `xcodegen generate` if you edit `project.yml`.
+
+## Rendering and privacy
+
+All three targets load the same [Metal source](Resources/Flight.msl). Frames are generated locally. No video, network services, audio, analytics or account is required.
+
+The original Warp Drive macOS host is covered by [the upstream MIT notice](Mac-LICENSE). All other rights reserved. See [security reporting](SECURITY.md).
+
+## Viewer checks
+
+Run `./Tools/CheckViewer.sh` on a Mac with Metal. It builds the Swift renderer, exercises all three modes in a hidden window and saves the resulting PNG files under `build/ViewerCheck/`. See [store copy and review instructions](Docs/Store.md).

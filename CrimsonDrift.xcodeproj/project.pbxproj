@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1603D94C8FDD483C407B5FAF /* FlightTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8992D1B53BC3E6EEB8E9083 /* FlightTests.swift */; };
+		1AF0D99D986346EDAF9C46E4 /* ViewerModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22441D7D666AD61138271373 /* ViewerModel.swift */; };
+		244FB2A355734999DB5B0AE8 /* Flight.msl in Resources */ = {isa = PBXBuildFile; fileRef = 52A9242BC1DEAE870207632D /* Flight.msl */; };
+		5C5754CA82012D8D07EBEE1E /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7DDDF72694A77F8C5501B1A /* Session.swift */; };
+		6CD627B85843890FC09C699A /* ViewerWindowBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80E71C1F49E0EE6A10AAF18A /* ViewerWindowBridge.swift */; };
+		743E5D53C4F488EB49D4F190 /* FlightRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D596A25D100776797327F59B /* FlightRenderer.swift */; };
+		7B9DDAD313201263AF6F5863 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A60448D5C15F3140DD86EBD5 /* Assets.xcassets */; };
+		8ED41B02D9B192C7F778F1BF /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F3950CC39945ACD403BF197A /* PrivacyInfo.xcprivacy */; };
+		A580D80C98FC75380CA6C807 /* FlightView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A162548B510E83F756938A59 /* FlightView.swift */; };
+		A76621B5D0C865D126F22613 /* FrameExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60E441A25E23B676F4685C52 /* FrameExporter.swift */; };
+		AF39948989978C10B21FE8EA /* FlightRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D596A25D100776797327F59B /* FlightRenderer.swift */; };
+		B1ADB72E7D6813FE6737099B /* Flight.msl in Resources */ = {isa = PBXBuildFile; fileRef = 52A9242BC1DEAE870207632D /* Flight.msl */; };
+		B3C403367A0F5731FD9B6D89 /* MetalSurfaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F46BFC0B7AED33582C232DB /* MetalSurfaceView.swift */; };
+		B988B37F01909F12823AD14A /* ViewerRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3BDF06A171F2D4DED70CA45 /* ViewerRootView.swift */; };
+		C30A0CD8D01143200B0C98B2 /* ViewerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23D7FB9023C245EF14E46426 /* ViewerApp.swift */; };
+		DAEEA2E9C2F2619EB03BF6DD /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F3950CC39945ACD403BF197A /* PrivacyInfo.xcprivacy */; };
+		ED61F5749C5F2C4351DED9D0 /* Branding.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4A724D743937E05AD346192F /* Branding.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7750517D4702EEF5D9CB4681 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FDEBF766C3BC9825FAA4A39 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AF0BC0033D1ACA608265EDE2;
+			remoteInfo = CrimsonDrift;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		09B72501145CDFE6DA87810E /* CrimsonDrift.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = CrimsonDrift.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		22441D7D666AD61138271373 /* ViewerModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerModel.swift; sourceTree = "<group>"; };
+		23D7FB9023C245EF14E46426 /* ViewerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerApp.swift; sourceTree = "<group>"; };
+		4A724D743937E05AD346192F /* Branding.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Branding.xcassets; sourceTree = "<group>"; };
+		52A9242BC1DEAE870207632D /* Flight.msl */ = {isa = PBXFileReference; path = Flight.msl; sourceTree = "<group>"; };
+		60E441A25E23B676F4685C52 /* FrameExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameExporter.swift; sourceTree = "<group>"; };
+		6F46BFC0B7AED33582C232DB /* MetalSurfaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalSurfaceView.swift; sourceTree = "<group>"; };
+		80E71C1F49E0EE6A10AAF18A /* ViewerWindowBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerWindowBridge.swift; sourceTree = "<group>"; };
+		A162548B510E83F756938A59 /* FlightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightView.swift; sourceTree = "<group>"; };
+		A60448D5C15F3140DD86EBD5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C3BC64F9C9B2EFC0A9EBF3B1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D3BDF06A171F2D4DED70CA45 /* ViewerRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewerRootView.swift; sourceTree = "<group>"; };
+		D596A25D100776797327F59B /* FlightRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightRenderer.swift; sourceTree = "<group>"; };
+		D8992D1B53BC3E6EEB8E9083 /* FlightTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlightTests.swift; sourceTree = "<group>"; };
+		D8A79AB793AB8B9999160D19 /* Viewer.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Viewer.entitlements; sourceTree = "<group>"; };
+		DA7B3C342993AB7F3D16AAB5 /* CrimsonDriftUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CrimsonDriftUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3950CC39945ACD403BF197A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		F7DDDF72694A77F8C5501B1A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		F951D637A4DD302E6018142C /* CrimsonDriftMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CrimsonDriftMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		29293821AA9CB9A30BFF96CC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				52A9242BC1DEAE870207632D /* Flight.msl */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2F79ABBF484D93F8E7BFB2B3 /* TVTests */ = {
+			isa = PBXGroup;
+			children = (
+				D8992D1B53BC3E6EEB8E9083 /* FlightTests.swift */,
+			);
+			path = TVTests;
+			sourceTree = "<group>";
+		};
+		3B5E9F4AFBDB789BF3C838E4 /* TV */ = {
+			isa = PBXGroup;
+			children = (
+				4A724D743937E05AD346192F /* Branding.xcassets */,
+				A162548B510E83F756938A59 /* FlightView.swift */,
+				C3BC64F9C9B2EFC0A9EBF3B1 /* Info.plist */,
+				F7DDDF72694A77F8C5501B1A /* Session.swift */,
+			);
+			path = TV;
+			sourceTree = "<group>";
+		};
+		7D1295634912C61B918D5474 /* Viewer */ = {
+			isa = PBXGroup;
+			children = (
+				A60448D5C15F3140DD86EBD5 /* Assets.xcassets */,
+				60E441A25E23B676F4685C52 /* FrameExporter.swift */,
+				6F46BFC0B7AED33582C232DB /* MetalSurfaceView.swift */,
+				D8A79AB793AB8B9999160D19 /* Viewer.entitlements */,
+				23D7FB9023C245EF14E46426 /* ViewerApp.swift */,
+				22441D7D666AD61138271373 /* ViewerModel.swift */,
+				D3BDF06A171F2D4DED70CA45 /* ViewerRootView.swift */,
+				80E71C1F49E0EE6A10AAF18A /* ViewerWindowBridge.swift */,
+			);
+			path = Viewer;
+			sourceTree = "<group>";
+		};
+		84CBD62B7CC3179919644828 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				09B72501145CDFE6DA87810E /* CrimsonDrift.app */,
+				F951D637A4DD302E6018142C /* CrimsonDriftMac.app */,
+				DA7B3C342993AB7F3D16AAB5 /* CrimsonDriftUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9C406C44B64AB60594F0994B /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				D596A25D100776797327F59B /* FlightRenderer.swift */,
+				F3950CC39945ACD403BF197A /* PrivacyInfo.xcprivacy */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A9C2F791115F5C5EE92CBA49 = {
+			isa = PBXGroup;
+			children = (
+				29293821AA9CB9A30BFF96CC /* Resources */,
+				9C406C44B64AB60594F0994B /* Shared */,
+				3B5E9F4AFBDB789BF3C838E4 /* TV */,
+				2F79ABBF484D93F8E7BFB2B3 /* TVTests */,
+				7D1295634912C61B918D5474 /* Viewer */,
+				84CBD62B7CC3179919644828 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E64D690EC38459B6ADDE12E /* CrimsonDriftUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6F2A1C1F4F95F004083A2A94 /* Build configuration list for PBXNativeTarget "CrimsonDriftUITests" */;
+			buildPhases = (
+				5D6CD5C1C7F0B7F272405CB1 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				026D0F4D15C12BEEBAF9337E /* PBXTargetDependency */,
+			);
+			name = CrimsonDriftUITests;
+			packageProductDependencies = (
+			);
+			productName = CrimsonDriftUITests;
+			productReference = DA7B3C342993AB7F3D16AAB5 /* CrimsonDriftUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		83528C5FB6595206D61C30A5 /* CrimsonDriftMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4437B3621B108145269EBA1 /* Build configuration list for PBXNativeTarget "CrimsonDriftMac" */;
+			buildPhases = (
+				E750A8017F0FE402954376AC /* Sources */,
+				10B4D3B15A5CA692AF253567 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CrimsonDriftMac;
+			packageProductDependencies = (
+			);
+			productName = CrimsonDriftMac;
+			productReference = F951D637A4DD302E6018142C /* CrimsonDriftMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AF0BC0033D1ACA608265EDE2 /* CrimsonDrift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1FF15A07986F6872C763FD56 /* Build configuration list for PBXNativeTarget "CrimsonDrift" */;
+			buildPhases = (
+				78FD48DB1346A7DA968DD765 /* Sources */,
+				5E5B45CCA9D21817A8F3D0F2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CrimsonDrift;
+			packageProductDependencies = (
+			);
+			productName = CrimsonDrift;
+			productReference = 09B72501145CDFE6DA87810E /* CrimsonDrift.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3FDEBF766C3BC9825FAA4A39 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					3E64D690EC38459B6ADDE12E = {
+						TestTargetID = AF0BC0033D1ACA608265EDE2;
+					};
+				};
+			};
+			buildConfigurationList = DA96FA2D9667A5FA08CD84FB /* Build configuration list for PBXProject "CrimsonDrift" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A9C2F791115F5C5EE92CBA49;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 84CBD62B7CC3179919644828 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AF0BC0033D1ACA608265EDE2 /* CrimsonDrift */,
+				83528C5FB6595206D61C30A5 /* CrimsonDriftMac */,
+				3E64D690EC38459B6ADDE12E /* CrimsonDriftUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		10B4D3B15A5CA692AF253567 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B9DDAD313201263AF6F5863 /* Assets.xcassets in Resources */,
+				B1ADB72E7D6813FE6737099B /* Flight.msl in Resources */,
+				DAEEA2E9C2F2619EB03BF6DD /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5E5B45CCA9D21817A8F3D0F2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED61F5749C5F2C4351DED9D0 /* Branding.xcassets in Resources */,
+				244FB2A355734999DB5B0AE8 /* Flight.msl in Resources */,
+				8ED41B02D9B192C7F778F1BF /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5D6CD5C1C7F0B7F272405CB1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1603D94C8FDD483C407B5FAF /* FlightTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		78FD48DB1346A7DA968DD765 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				743E5D53C4F488EB49D4F190 /* FlightRenderer.swift in Sources */,
+				A580D80C98FC75380CA6C807 /* FlightView.swift in Sources */,
+				5C5754CA82012D8D07EBEE1E /* Session.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E750A8017F0FE402954376AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AF39948989978C10B21FE8EA /* FlightRenderer.swift in Sources */,
+				A76621B5D0C865D126F22613 /* FrameExporter.swift in Sources */,
+				B3C403367A0F5731FD9B6D89 /* MetalSurfaceView.swift in Sources */,
+				C30A0CD8D01143200B0C98B2 /* ViewerApp.swift in Sources */,
+				1AF0D99D986346EDAF9C46E4 /* ViewerModel.swift in Sources */,
+				B988B37F01909F12823AD14A /* ViewerRootView.swift in Sources */,
+				6CD627B85843890FC09C699A /* ViewerWindowBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		026D0F4D15C12BEEBAF9337E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AF0BC0033D1ACA608265EDE2 /* CrimsonDrift */;
+			targetProxy = 7750517D4702EEF5D9CB4681 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		191A8F46A8A2B3ED80F40A84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Crimson Drift";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.crimsondrift;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		1C1F8DC6B0AB37D3A0C16CD3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Brand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		5A9CAB1C1C122ADBDAD8A787 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Crimson Drift";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.crimsondrift;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		627AE533B4C051A24F58D757 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Viewer/Viewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_NAME = "Crimson Drift";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		65C2EE956162FD0094F3C87E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = Brand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TV/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		73B8D5EF386707033AE2862A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.crimsondrift.uitests;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = CrimsonDrift;
+			};
+			name = Debug;
+		};
+		D123E5F835A9807FE5CEACE3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = codes.v1be.crimsondrift.uitests;
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = CrimsonDrift;
+			};
+			name = Release;
+		};
+		EE9F68EE27FAE6523572F1C6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Viewer/Viewer.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readwrite;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_NAME = "Crimson Drift";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1FF15A07986F6872C763FD56 /* Build configuration list for PBXNativeTarget "CrimsonDrift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1C1F8DC6B0AB37D3A0C16CD3 /* Debug */,
+				65C2EE956162FD0094F3C87E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6F2A1C1F4F95F004083A2A94 /* Build configuration list for PBXNativeTarget "CrimsonDriftUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				73B8D5EF386707033AE2862A /* Debug */,
+				D123E5F835A9807FE5CEACE3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A4437B3621B108145269EBA1 /* Build configuration list for PBXNativeTarget "CrimsonDriftMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE9F68EE27FAE6523572F1C6 /* Debug */,
+				627AE533B4C051A24F58D757 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DA96FA2D9667A5FA08CD84FB /* Build configuration list for PBXProject "CrimsonDrift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				191A8F46A8A2B3ED80F40A84 /* Debug */,
+				5A9CAB1C1C122ADBDAD8A787 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3FDEBF766C3BC9825FAA4A39 /* Project object */;
+}
