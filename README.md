@@ -1,8 +1,10 @@
 # Crimson Drift
 
-Layers of scarlet vapor curl around dark pockets of space. Light from inside the clouds briefly reveals the folds of a distant storm.
+Fly through a scarlet storm. Dark clouds cross the glow ahead, and distant lightning briefly illuminates the vapor from within.
 
 ![Crimson Drift rendered in Metal](Docs/preview.jpg)
+
+[Build checks](Docs/Verification.md) · [Apple TV controls](#apple-tv) · [Mac viewer](#mac-viewer)
 
 ## Mac screen saver
 

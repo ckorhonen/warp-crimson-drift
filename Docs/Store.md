@@ -2,7 +2,7 @@
 
 **Drift through a red storm**
 
-Layers of scarlet vapor curl around dark pockets of space. Light from inside the clouds briefly reveals the folds of a distant storm. Choose a quiet sky without lightning, let a distant cloud light up now and then, or bring the storm closer.
+Fly through a scarlet storm. Dark clouds cross the glow ahead, and distant lightning briefly illuminates the vapor from within. Choose a quiet sky without lightning, let a distant cloud light up now and then, or bring the storm closer.
 
 Each frame is drawn live on your device. On Apple TV, press the center of the remote to choose a preset or fine-tune speed, light and color. Start a sleep timer for a quiet wind-down. On Mac, use full screen for an uninterrupted view, or pause and save a frame as a PNG.
 
